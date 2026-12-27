@@ -584,7 +584,7 @@ export function generateOptions(
     messages: [{
       id: `dsh-memory-${randomUUID()}` as never,
       role: 'user',
-      source: { kind: 'plugin', plugin: '@nanmicoder/dsh-memory' },
+      source: { kind: 'user' },
       content: [{ type: 'text', text: userText }],
     }],
   }

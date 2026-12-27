@@ -89,6 +89,10 @@ dsh web
 
 打开 **设置 → 长期记忆** 查看状态；记忆文件默认写入 `$DSH_HOME/memories/`。
 
+**DSH 兼容范围：** 本版本已在 DeepSeek Harness `0.4.0-rc.1` 上验证。`engines.dsh` 声明为
+`>=0.4.0-rc.1 <1.0.0-0`，不会因为上界过窄而拦住常规的 0.x DSH 更新；如果未来版本改动了本插件
+使用的 API，仍需同步更新插件。
+
 > [!TIP]
 > 若 `dump-config` 的组合树里没有 `- id: dsh-memory` 这一行，说明 profile 的
 > `dsh.profile.bundles` 数组里没有注册这个包（bundle 补丁层未应用），手动把

@@ -1,6 +1,6 @@
 {
   "name": "@nanmicoder/dsh-memory",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Long-term memory system for DeepSeek Harness: two-phase extraction/consolidation pipeline over session logs, with summary injection and memory tools",
   "keywords": [
     "deepseek",
@@ -54,12 +54,13 @@
     }
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.4.0-rc.1 <1.0.0-0"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-llm": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.4.0-0",
-    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6 || >=0.2.0-rc.1 <0.4.0-0"
+    "@deepseek-ai/dsh-llm": ">=0.4.0-rc.1 <1.0.0-0",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <1.0.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -73,16 +74,17 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.18.1"
+    "@deepseek-ai/schemastery": "~3.21.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/cordis-plugin-include": "^1.0.6",
-    "@deepseek-ai/cordis-plugin-loader": "^1.0.2",
-    "@deepseek-ai/dsh": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-llm": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-system-prompt": "0.1.0-rc.6",
-    "@deepseek-ai/dsh-tools": "0.1.0-rc.6",
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/cordis-plugin-include": "~1.3.0",
+    "@deepseek-ai/cordis-plugin-loader": "~1.3.0",
+    "@deepseek-ai/dsh": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tool-registry-native": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
     "@types/node": "^24.10.0",
     "@types/react": "^19.2.18",
     "tsdown": "0.22.2",

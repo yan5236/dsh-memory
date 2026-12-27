@@ -82,6 +82,11 @@ dsh web
 
 Open **Settings → Long-term memory**. Memory files live in `$DSH_HOME/memories/` by default.
 
+**DSH compatibility:** this release is tested with DeepSeek Harness `0.4.0-rc.1`. Its
+`engines.dsh` range is `>=0.4.0-rc.1 <1.0.0-0`, so routine 0.x DSH updates are not blocked
+by a narrow upper bound. A future release that changes an API this plugin relies on still
+needs a plugin update.
+
 > [!TIP]
 > If `dump-config` does not contain the `- id: dsh-memory` row, the package is missing from the
 > profile's `dsh.profile.bundles` array (the bundle patch layer is not applied) — add

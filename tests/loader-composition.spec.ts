@@ -8,6 +8,7 @@ import Loader from '@deepseek-ai/cordis-plugin-loader'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import * as Memory from '../src/index.js'
 import { fakeKv } from './helpers.js'
@@ -30,6 +31,7 @@ describe('real Cordis Loader composition', () => {
     await writeFile(configPath, [
       "- name: '@deepseek-ai/dsh-system-prompt'",
       "- name: '@deepseek-ai/dsh-tools'",
+      "- name: '@deepseek-ai/dsh-tool-registry-native'",
       "- name: '@nanmicoder/dsh-memory'",
       '  config:',
       `    memoryRoot: ${JSON.stringify(memoryRoot)}`,
@@ -46,9 +48,14 @@ describe('real Cordis Loader composition', () => {
         })()
       },
     })
-    context.provide('timer', {
+    context.provide('std:timer', {
       timeout: () => () => {},
       debounce: (callback: () => void) => Object.assign(() => {}, { dispose: () => {}, callback }),
+    })
+    context.provide('sessionProjections', {
+      async register() {
+        return {}
+      },
     })
     context.provide('storage', {
       backend: {
@@ -80,6 +87,7 @@ describe('real Cordis Loader composition', () => {
     const modules = new Map<string, unknown>([
       ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
       ['@deepseek-ai/dsh-tools', ToolRuntime],
+      ['@deepseek-ai/dsh-tool-registry-native', NativeToolRegistry],
       ['@nanmicoder/dsh-memory', Memory],
     ])
     context.loader.internal = {
@@ -93,8 +101,10 @@ describe('real Cordis Loader composition', () => {
     await context.loader.await()
 
     // Memory tools are registered on the host tool registry.
+    const tools = context.get('tools') as { getRegistration(name: string): unknown } | undefined
+    expect(tools, 'the tools service should be mounted').toBeDefined()
     for (const tool of ['memory_list', 'memory_read', 'memory_search', 'memory_add']) {
-      expect(context.tools.get(tool), `tool ${tool} should be registered`).toBeDefined()
+      expect(tools!.getRegistration(tool), `tool ${tool} should be registered`).toBeDefined()
     }
 
     // The injected prompt section participates in assembly.

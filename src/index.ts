@@ -26,7 +26,7 @@ import type { SessionHeaderLite, SessionReader } from './types.js'
 import { messageOf } from './util.js'
 
 export const name = 'dsh-memory'
-export const inject = ['llm', 'timer']
+export const inject = ['llm', 'std:timer']
 
 export { Config, DEFAULTS, clampOverrides, OVERRIDABLE_KEYS, resolveConfig } from './config.js'
 export type { Config as MemoryConfig, OverridableKey } from './config.js'
@@ -76,7 +76,7 @@ export function apply(ctx: Context, config: Partial<ConfigShape> = {}): void {
   const base = resolveConfig(config)
   const llm = ctx.get('llm') as LlmDirectoryRuntime | undefined
   if (llm === undefined) throw new Error('dsh-memory requires the llm service')
-  const timer = ctx.get('timer') as TimerService | undefined
+  const timer = ctx.get('std:timer') as TimerService | undefined
   if (timer === undefined) throw new Error('dsh-memory requires the timer service')
 
   const getKv = (): KvFacilityLike | undefined => {
@@ -165,8 +165,8 @@ export function apply(ctx: Context, config: Partial<ConfigShape> = {}): void {
     if (!isRoot(payload)) return
     triggerFromTurn()
   })
-  ctx.on('agent/session-start', (payload: { agent?: { session?: { header?: { origin?: string } } } }) => {
-    if (!isRoot(payload)) return
+  ctx.on('session/created', (session: { header?: { origin?: string } }) => {
+    if (session.header?.origin === 'subagent') return
     const now = Date.now()
     if (now - lastSessionStartTrigger < 60_000) return
     lastSessionStartTrigger = now
